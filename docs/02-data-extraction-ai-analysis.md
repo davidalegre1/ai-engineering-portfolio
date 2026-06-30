@@ -38,7 +38,10 @@ flowchart LR
 
 ## Minimal Evidence
 
-- [Data extraction pipeline](../examples/extraction_ai_pipeline.py)
+- [Extraction pipeline mini-project](../examples/extraction-ai-pipeline/)
+- [Pipeline stages](../examples/extraction-ai-pipeline/pipeline/stages.py)
+- [Schemas](../examples/extraction-ai-pipeline/pipeline/schemas.py)
+- [Tests](../examples/extraction-ai-pipeline/tests/test_pipeline.py)
 
 The example extracts a title and body from mock HTML, runs deterministic "AI-like" classification, and returns schema-compatible JSON.
 

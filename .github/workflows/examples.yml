@@ -1,0 +1,60 @@
+name: Validate portfolio examples
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  python-guardrails:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Run stdlib guardrail tests
+        working-directory: examples/data-guardrails
+        run: python -m unittest discover -s tests
+
+  backend-api:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install backend dependencies
+        working-directory: examples/backend-api
+        run: pip install -r requirements.txt
+      - name: Run backend tests
+        working-directory: examples/backend-api
+        run: pytest
+
+  extraction-pipeline:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install pipeline dependencies
+        working-directory: examples/extraction-ai-pipeline
+        run: pip install -r requirements.txt
+      - name: Run pipeline tests
+        working-directory: examples/extraction-ai-pipeline
+        run: pytest
+
+  mcp-typecheck:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Install MCP app dependencies
+        working-directory: examples/chatgpt-mcp-app
+        run: npm install
+      - name: Typecheck MCP app
+        working-directory: examples/chatgpt-mcp-app
+        run: npm run typecheck

@@ -6,6 +6,7 @@ dist/
 build/
 coverage/
 __pycache__/
+.pytest_cache/
 .DS_Store
 *.log
 *.pem
@@ -17,3 +18,4 @@ __pycache__/
 *.json
 !package.json
 !examples/*.json
+!examples/**/*.json

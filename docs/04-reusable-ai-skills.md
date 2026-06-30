@@ -57,6 +57,12 @@ flowchart LR
 - Mitigated risks around secrets, unsafe data operations, and incomplete validation.
 - Turned personal project experience into reusable operating methods.
 
+## Minimal Evidence
+
+- [Data guardrails implementation](../examples/data-guardrails/guardrails/sql_guardrails.py)
+- [Guardrails tests](../examples/data-guardrails/tests/test_sql_guardrails.py)
+- [CI validation workflow](../.github/workflows/examples.yml)
+
 ## Portfolio Value
 
 These skills show how I think about AI engineering: not only using models, but designing the process around them so that results are safer, clearer, and more production-ready.

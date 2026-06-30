@@ -36,8 +36,10 @@ flowchart TD
 
 ## Minimal Evidence
 
-- [Mock backend API](../examples/backend_mock_api.py)
-- [Mock OpenAPI contract](../examples/mock-openapi.yaml)
+- [FastAPI backend mini-service](../examples/backend-api/)
+- [API routes](../examples/backend-api/app/main.py)
+- [Service layer](../examples/backend-api/app/services/)
+- [Tests](../examples/backend-api/tests/test_api.py)
 
 Example endpoint shape:
 

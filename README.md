@@ -50,17 +50,17 @@ This portfolio now includes small, anonymized implementation examples:
 
 | Example | Shows | File |
 |---|---|---|
-| Mock backend API | Health checks, diagnostic endpoint, AI brief endpoint | [backend_mock_api.py](examples/backend_mock_api.py) |
-| Data extraction pipeline | HTML extraction, deterministic analysis, JSON schema | [extraction_ai_pipeline.py](examples/extraction_ai_pipeline.py) |
-| Mock OpenAPI contract | Endpoint shape and response contracts | [mock-openapi.yaml](examples/mock-openapi.yaml) |
-| MCP tool schemas | Tool-first ChatGPT App design | [mcp_tool_schema.json](examples/mcp_tool_schema.json) |
-| Tool handler pattern | `structuredContent`, model content, widget metadata | [tool_handler_example.ts](examples/tool_handler_example.ts) |
+| Backend API mini-service | FastAPI, Pydantic, service layer, async client, retries, tests | [backend-api](examples/backend-api/) |
+| Data extraction pipeline | Parse, normalize, analyze, validate, quality flags, tests | [extraction-ai-pipeline](examples/extraction-ai-pipeline/) |
+| ChatGPT MCP app | TypeScript MCP server, Zod schemas, tool handlers, widget resource | [chatgpt-mcp-app](examples/chatgpt-mcp-app/) |
+| Data guardrails | SQL classification, partition checks, mock dry-run cost, tests | [data-guardrails](examples/data-guardrails/) |
+| CI workflow | Automated validation for examples | [examples.yml](.github/workflows/examples.yml) |
 
-Run the Python examples locally:
+Run dependency-free guardrail tests locally:
 
 ```bash
-python3 examples/backend_mock_api.py
-python3 examples/extraction_ai_pipeline.py
+cd examples/data-guardrails
+python3 -m unittest discover -s tests
 ```
 
 ## Representative Architecture

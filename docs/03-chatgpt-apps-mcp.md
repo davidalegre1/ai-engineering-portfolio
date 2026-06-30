@@ -38,8 +38,10 @@ flowchart TD
 
 ## Minimal Evidence
 
-- [MCP tool schemas](../examples/mcp_tool_schema.json)
-- [Tool handler pattern](../examples/tool_handler_example.ts)
+- [ChatGPT MCP app mini-project](../examples/chatgpt-mcp-app/)
+- [MCP server and handlers](../examples/chatgpt-mcp-app/src/server.ts)
+- [Tool schemas and logic](../examples/chatgpt-mcp-app/src/tools.ts)
+- [Widget resource](../examples/chatgpt-mcp-app/widget/analysis-summary.html)
 
 Example tool input schema:
 
