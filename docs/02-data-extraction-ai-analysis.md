@@ -1,21 +1,18 @@
-# Data Extraction and AI Analysis
+# Case Study: Data Extraction and AI Analysis
 
-## Summary
+## Problem
 
-A major part of my work involved extracting useful information from messy sources and turning it into structured, AI-ready outputs. This included web content, PDFs, HTML pages, API responses, and operational records.
+Useful business context was spread across web pages, documents, APIs, and semi-structured payloads. The challenge was to extract enough reliable content for AI analysis without treating raw, messy data as trustworthy by default.
 
-## Problem Space
+## Constraints
 
-Real-world data rarely arrives clean. It is often distributed across websites, documents, APIs, and semi-structured payloads. My contribution was to build workflows that could collect, normalize, analyze, and validate this information.
+- Sources can be incomplete, inconsistent, duplicated, or badly formatted.
+- AI analysis needs bounded, structured inputs.
+- Published examples cannot include real pages, documents, datasets, or business metrics.
+- Extraction needs validation because bad input creates confident but wrong AI output.
+- Queries and API calls should avoid unnecessary cost or data exposure.
 
-## Capabilities Built
-
-- Web content extraction from HTML and page metadata.
-- Document and PDF processing workflows.
-- API-based operational data retrieval.
-- AI-assisted analysis to transform raw text into structured findings.
-- Validation steps to avoid trusting incomplete or low-quality extraction.
-- Guardrails around data access, query cost, and sensitive information.
+## Architecture
 
 ## Extraction to Insight Flow
 
@@ -29,7 +26,7 @@ flowchart LR
     Validate --> Deliver["Deliver Insight"]
 ```
 
-## Technical Considerations
+## Technical Decisions
 
 | Challenge | Approach |
 |---|---|
@@ -39,10 +36,32 @@ flowchart LR
 | Sensitive data | Avoid publishing raw data, credentials, or internal identifiers |
 | Operational ambiguity | Return evidence, caveats, and next checks |
 
-## Value Delivered
+## Minimal Evidence
 
-- Converted unstructured sources into usable business intelligence.
-- Helped teams move faster by automating repetitive extraction and analysis.
-- Built a bridge between data engineering, AI analysis, and backend services.
-- Created patterns that can be reused across future AI assistant workflows.
+- [Data extraction pipeline](../examples/extraction_ai_pipeline.py)
 
+The example extracts a title and body from mock HTML, runs deterministic "AI-like" classification, and returns schema-compatible JSON.
+
+```json
+{
+  "document_type": "product_page",
+  "themes": ["pricing", "availability"],
+  "confidence": 0.74,
+  "quality_flags": ["short_text"]
+}
+```
+
+## Trade-Offs
+
+| Trade-Off | Choice |
+|---|---|
+| Maximum extraction vs clean signal | Prefer smaller, normalized inputs with quality flags |
+| Fully automated analysis vs reviewability | Return evidence and caveats with every result |
+| Model flexibility vs consistency | Use schemas for repeatable downstream consumption |
+
+## Result
+
+- Converted unstructured sources into repeatable AI-ready records.
+- Reduced repetitive extraction and review work through automation.
+- Improved reliability by validating source quality before analysis.
+- Built reusable patterns for future assistant and data workflows.

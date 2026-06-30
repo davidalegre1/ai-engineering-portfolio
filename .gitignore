@@ -16,4 +16,4 @@ __pycache__/
 *.cer
 *.json
 !package.json
-
+!examples/*.json

@@ -37,12 +37,31 @@ timeline
 
 ## Portfolio Map
 
-| Area | What I Built | Value Delivered | More Detail |
+| Area | What I Built | Evidence | More Detail |
 |---|---|---|---|
-| Backend AI development | Python services, API workflows, operational tooling | Turned AI ideas into maintainable services | [Backend Python](docs/01-backend-python.md) |
-| Data extraction + AI analysis | Scrapers, document processors, analysis pipelines | Converted unstructured sources into usable intelligence | [Data Extraction](docs/02-data-extraction-ai-analysis.md) |
-| ChatGPT Apps + MCP | Tools, widgets, connector deployment workflows | Brought AI into product-style user experiences | [ChatGPT Apps](docs/03-chatgpt-apps-mcp.md) |
-| AI working methods | Reusable skills, guardrails, validation patterns | Made AI development safer and repeatable | [Reusable Skills](docs/04-reusable-ai-skills.md) |
+| Backend AI development | Python services, API workflows, operational tooling | Mock API, endpoint design, structured JSON | [Backend Python](docs/01-backend-python.md) |
+| Data extraction + AI analysis | Scrapers, document processors, analysis pipelines | Minimal extraction pipeline and output schema | [Data Extraction](docs/02-data-extraction-ai-analysis.md) |
+| ChatGPT Apps + MCP | Tools, widgets, connector deployment workflows | MCP tool schemas and handler pattern | [ChatGPT Apps](docs/03-chatgpt-apps-mcp.md) |
+| AI working methods | Reusable skills, guardrails, validation patterns | Safety-first workflows and trade-off analysis | [Reusable Skills](docs/04-reusable-ai-skills.md) |
+
+## Technical Evidence
+
+This portfolio now includes small, anonymized implementation examples:
+
+| Example | Shows | File |
+|---|---|---|
+| Mock backend API | Health checks, diagnostic endpoint, AI brief endpoint | [backend_mock_api.py](examples/backend_mock_api.py) |
+| Data extraction pipeline | HTML extraction, deterministic analysis, JSON schema | [extraction_ai_pipeline.py](examples/extraction_ai_pipeline.py) |
+| Mock OpenAPI contract | Endpoint shape and response contracts | [mock-openapi.yaml](examples/mock-openapi.yaml) |
+| MCP tool schemas | Tool-first ChatGPT App design | [mcp_tool_schema.json](examples/mcp_tool_schema.json) |
+| Tool handler pattern | `structuredContent`, model content, widget metadata | [tool_handler_example.ts](examples/tool_handler_example.ts) |
+
+Run the Python examples locally:
+
+```bash
+python3 examples/backend_mock_api.py
+python3 examples/extraction_ai_pipeline.py
+```
 
 ## Representative Architecture
 
@@ -67,6 +86,18 @@ flowchart LR
 - Developed reusable assistant skills that encode engineering process, not just prompts.
 - Worked on ChatGPT Apps using MCP-style tool design, resource metadata, widget integration, and deployment readiness.
 - Helped bridge the gap between local AI prototypes and enterprise-ready delivery.
+
+## Impact Signals
+
+The numbers below are approximate, anonymized impact ranges from project experience. They are included to communicate scale without publishing private operational data.
+
+| Impact Area | Approximate Result |
+|---|---|
+| Manual investigation time | Reduced repeated checks from tens of minutes to a few minutes through scripts and diagnostics |
+| Delivery consistency | Replaced one-off prototype steps with repeatable skill/checklist workflows |
+| Data reliability | Added schema inspection, validation, and structured outputs before AI analysis |
+| Risk mitigation | Reduced chance of leaking secrets or running unsafe data operations through read-only defaults and dry-run patterns |
+| Product maturity | Helped move AI workflows from backend scripts toward ChatGPT Apps with tool schemas and UI metadata |
 
 ## Technical Strengths Demonstrated
 
@@ -112,4 +143,3 @@ I am aiming my career toward **AI engineering roles** where backend development,
 ## Repository Status
 
 This is a portfolio and case-study repository. It is not a production application and intentionally does not include private implementation code.
-

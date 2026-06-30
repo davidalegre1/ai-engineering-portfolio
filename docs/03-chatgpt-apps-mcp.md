@@ -1,16 +1,16 @@
-# ChatGPT Apps and MCP Development
+# Case Study: ChatGPT Apps and MCP Development
 
-## Summary
+## Problem
 
-My current focus is building ChatGPT Apps: AI experiences where the assistant can call tools, render interactive UI, and guide users through workflows with a stronger product feel than a traditional chatbot.
+Traditional chatbots are often too unstructured for operational workflows. The challenge was to create ChatGPT Apps where the assistant can call well-defined tools, return structured data, and display interactive UI for inspection and action.
 
-## What I Work On
+## Constraints
 
-- Design MCP tool surfaces with clear names, schemas, and behavior descriptions.
-- Build or adapt backend services so they can be safely called by AI tools.
-- Define what information should be visible to the model versus widget-only metadata.
-- Wire interactive widgets that make AI outputs easier to inspect and act on.
-- Prepare apps for local testing, connector deployment, and enterprise delivery.
+- Tool calls must be explicit, bounded, and easy for the model to choose.
+- Widget data should not overload the model context.
+- App metadata, CSP, and resource URIs need to be deliberate.
+- Local prototypes must be adaptable to enterprise connector deployment.
+- No private tool names, endpoints, or business data can be shown publicly.
 
 ## ChatGPT App Architecture
 
@@ -26,7 +26,7 @@ flowchart TD
     Widget --> User
 ```
 
-## Product and Technical Balance
+## Technical Decisions
 
 | Product Question | Technical Decision |
 |---|---|
@@ -36,7 +36,41 @@ flowchart TD
 | What should remain private to the UI? | Put large or sensitive UI-only payloads in metadata |
 | How do we ship safely? | Validate local loop, metadata, config, and deployment path |
 
-## Value Delivered
+## Minimal Evidence
+
+- [MCP tool schemas](../examples/mcp_tool_schema.json)
+- [Tool handler pattern](../examples/tool_handler_example.ts)
+
+Example tool input schema:
+
+```json
+{
+  "type": "object",
+  "required": ["query", "time_window"],
+  "properties": {
+    "query": { "type": "string" },
+    "time_window": { "type": "string", "enum": ["today", "7d", "30d"] }
+  }
+}
+```
+
+Example response split:
+
+| Response Part | Purpose |
+|---|---|
+| `structuredContent` | Concise facts the model can reason over |
+| `content` | Human-readable assistant narration |
+| `_meta` | Widget-only detail, larger payloads, UI state |
+
+## Trade-Offs
+
+| Trade-Off | Choice |
+|---|---|
+| One powerful tool vs multiple focused tools | Prefer focused tools so the model selects accurately |
+| Rich UI payloads vs model context size | Keep heavy UI state in metadata |
+| Fast prototype vs deployable app | Validate schemas, metadata, and endpoint behavior early |
+
+## Result
 
 - Helped turn backend and data workflows into user-facing AI experiences.
 - Improved usability by combining conversation with structured UI.
@@ -46,4 +80,3 @@ flowchart TD
 ## Why This Matters
 
 ChatGPT Apps sit at the intersection of backend engineering, AI orchestration, and product design. They require more than prompting: they require APIs, tools, state, UI, security, metadata, and deployment discipline.
-
